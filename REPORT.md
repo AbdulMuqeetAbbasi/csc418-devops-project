@@ -130,22 +130,30 @@ All Kubernetes YAML definitions are stored under `k8s/`:
 ## 8. Experimental Results & Performance Evaluation
 
 ### 8.1 Workload Generation & Horizontal Pod Autoscaling (Locust)
-- **Normal Load (10 users):** CPU utilization remained below 20%, `frontend-ui` stayed at 2 replicas, average response time ~15–25 ms.
-- **High Load (50–100 users via `load-tests/locustfile.py`):** CPU utilization exceeded the 50% HPA threshold; Kubernetes automatically scaled `frontend-ui` from 2 replicas up to 4–5 replicas.
-- **Before vs. After Scaling:** P95 latency dropped and throughput stabilized once new pods passed readiness probes and joined the Service endpoints.
+- **HPA Configuration (`k8s/hpa.yaml`):** `frontend-ui-hpa` (`minReplicas: 2`, `maxReplicas: 5`, target CPU `50%`) and `order-service-hpa` (`minReplicas: 1`, `maxReplicas: 5`, target CPU `50%`).
+- **Load Test Execution (`load-tests/locustfile.py`):** Executed headless Locust with **80 concurrent users** (ramp rate `20 users/s`, 45s duration) against `http://192.168.49.2:30080`:
+  - **Initial ramp (`0–3s`):** `46` requests (`0` failures), `17.50 req/s` at full 80-user spawn (`Avg: 909 ms`).
+  - **Sustained peak load:** Processed `1,159+` aggregated requests across `GET /`, `GET /health`, and `POST /place-order` (confirming real database-persisted orders up to Order `#79+` through `order-service` -> `catalog-service` -> `postgres-service`).
+  - **Prometheus Targets Verified:** All `4/4` microservice targets (`2` `frontend-ui` pods, `1` `order-service` pod, `1` `catalog-service` pod) and `kubernetes-cadvisor` (`1/1`) reported `UP`.
 
-`[INSERT SCREENSHOT: kubectl get hpa -n cloudmart showing scaling from 2 to 5 replicas]`  
-`[INSERT SCREENSHOT: Locust statistics / charts & Grafana CPU/RPS spike]`
+`[INSERT SCREENSHOT: kubectl get hpa -n cloudmart]`  
+`[INSERT SCREENSHOT: Locust statistics / Prometheus & Grafana metrics]`
 
 ### 8.2 Fault Tolerance & Pod Recovery
-- Simulated failure by deleting an active `frontend-ui` pod (`kubectl delete pod <pod-name> -n cloudmart`).
-- Kubernetes ReplicaSet immediately scheduled a replacement pod while remaining replicas served traffic with zero downtime (`HTTP 200` on `/health`).
+- Simulated unexpected pod termination by deleting an active `frontend-ui` pod:
+  - `kubectl delete pod frontend-ui-7f445cd9-cplb4 -n cloudmart`
+- **Observed Recovery:**
+  - Kubernetes ReplicaSet immediately scheduled replacement pod `frontend-ui-7f445cd9-m2hkx` (`0/1 Running` within `3s`) while sibling pod `frontend-ui-7f445cd9-w65z7` (`1/1 Running`) continued serving traffic.
+  - `curl` health check during recovery returned **`HTTP 200`** (zero downtime), and `kubectl rollout status deployment/frontend-ui -n cloudmart` completed cleanly.
 
 `[INSERT SCREENSHOT: Terminal showing kubectl delete pod, replacement pod creation, and curl 200 OK]`
 
-### 8.3 Rolling Update
-- Updated `frontend-ui` (`APP_VERSION=v1.0` -> `v2.0`) using `RollingUpdate` (`maxSurge: 1, maxUnavailable: 0`).
-- Verified zero-downtime transition via `kubectl rollout status` and UI version badge update.
+### 8.3 Rolling Update (`v1.0` -> `v2.0`)
+- Triggered a rolling update on `frontend-ui` (`APP_VERSION=v1.0` -> `v2.0`) with `maxSurge: 1, maxUnavailable: 0`:
+  - `kubectl set env deployment/frontend-ui APP_VERSION=v2.0 -n cloudmart`
+- **Observed Result:**
+  - `kubectl rollout status deployment/frontend-ui -n cloudmart` reported `deployment "frontend-ui" successfully rolled out`.
+  - `/health` endpoint returned `{"service":"frontend-ui","status":"healthy","version":"v2.0"}` with zero downtime.
 
 `[INSERT SCREENSHOT: kubectl rollout status & updated UI showing v2.0]`
 
