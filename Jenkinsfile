@@ -7,7 +7,7 @@ pipeline {
 
     parameters {
         string(name: 'DOCKERHUB_USER', defaultValue: 'abdulmuqeet2004', description: 'DockerHub username')
-        string(name: 'CLEANUP_DELAY_SECONDS', defaultValue: '120', description: 'Delay in seconds before Stage 8 cleanup')
+        string(name: 'CLEANUP_DELAY_SECONDS', defaultValue: '300', description: 'Delay in seconds before Stage 8 cleanup')
         booleanParam(name: 'SKIP_CLEANUP', defaultValue: false, description: 'Keep deployment running after pipeline completes')
     }
 
