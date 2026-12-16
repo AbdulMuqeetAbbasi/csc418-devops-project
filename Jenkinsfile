@@ -13,6 +13,7 @@ pipeline {
 
     environment {
         IMAGE_TAG = "${BUILD_NUMBER}"
+        DOCKERHUB_USER = "${params.DOCKERHUB_USER}"
         CATALOG_IMAGE = "${params.DOCKERHUB_USER}/cloudmart-catalog-service"
         ORDER_IMAGE = "${params.DOCKERHUB_USER}/cloudmart-order-service"
         FRONTEND_IMAGE = "${params.DOCKERHUB_USER}/cloudmart-frontend-ui"
@@ -117,7 +118,7 @@ pipeline {
                     echo "=== Stage 6: Deploying to Kubernetes (Minikube) ==="
                     mkdir -p .k8s-rendered
                     for f in k8s/*.yaml; do
-                        sed -e "s|DOCKERHUB_USER_PLACEHOLDER|${params.DOCKERHUB_USER}|g" \
+                        sed -e "s|DOCKERHUB_USER_PLACEHOLDER|${DOCKERHUB_USER}|g" \
                             -e "s|IMAGE_TAG_PLACEHOLDER|${IMAGE_TAG}|g" "$f" > ".k8s-rendered/$(basename $f)"
                     done
 
