@@ -48,10 +48,9 @@ pipeline {
                 sh '''
                     echo "=== Stage 3: Running pytest Unit Tests ==="
                     mkdir -p reports/unit
-                    docker run --rm ${CATALOG_IMAGE}:${IMAGE_TAG} pytest -v --junitxml=/tmp/catalog-unit.xml || exit 1
-                    docker run --rm -v "$(pwd)/reports/unit:/reports" ${CATALOG_IMAGE}:${IMAGE_TAG} pytest -v --junitxml=/reports/catalog-unit.xml
-                    docker run --rm -v "$(pwd)/reports/unit:/reports" ${ORDER_IMAGE}:${IMAGE_TAG} pytest -v --junitxml=/reports/order-unit.xml
-                    docker run --rm -v "$(pwd)/reports/unit:/reports" ${FRONTEND_IMAGE}:${IMAGE_TAG} pytest -v --junitxml=/reports/frontend-unit.xml
+                    docker run --rm -v "$(pwd)/reports/unit:/reports" ${CATALOG_IMAGE}:${IMAGE_TAG} python -m pytest -v --junitxml=/reports/catalog-unit.xml
+                    docker run --rm -v "$(pwd)/reports/unit:/reports" ${ORDER_IMAGE}:${IMAGE_TAG} python -m pytest -v --junitxml=/reports/order-unit.xml
+                    docker run --rm -v "$(pwd)/reports/unit:/reports" ${FRONTEND_IMAGE}:${IMAGE_TAG} python -m pytest -v --junitxml=/reports/frontend-unit.xml
                 '''
             }
             post {
