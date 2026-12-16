@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CSC418 Lab Project Report — Abdul Muqeet (FA23-BCT-001)</title>
+<style>
+  :root {
+    --navy: #0f2942;
+    --blue: #1d4ed8;
+    --accent: #0ea5e9;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
+    --green-bg: #dcfce7;
+    --green-fg: #166534;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    margin: 0;
+    padding: 2rem 1rem;
+  }
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    background: var(--card);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15, 41, 66, 0.08);
+    overflow: hidden;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0f2942 0%, #1e3a8a 65%, #0284c7 100%);
+    color: #fff;
+    padding: 2.5rem 2.75rem;
+  }
+  .hero .uni {
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.88;
+    font-weight: 600;
+  }
+  .hero h1 {
+    margin: 0.5rem 0 0.75rem;
+    font-size: 1.75rem;
+    line-height: 1.3;
+  }
+  .hero .subtitle {
+    display: inline-block;
+    background: rgba(255,255,255,0.16);
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem 1.5rem;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 2.75rem;
+    font-size: 0.92rem;
+  }
+  .meta-item strong { color: var(--navy); display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  .content { padding: 2rem 2.75rem 2.75rem; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .kpi {
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    background: #fff;
+    text-align: center;
+  }
+  .kpi .val { font-size: 1.45rem; font-weight: 700; color: var(--navy); }
+  .kpi .lbl { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+  h2 {
+    color: var(--navy);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.4rem;
+    margin-top: 2.25rem;
+    font-size: 1.3rem;
+  }
+  h3 { color: #1e40af; margin-top: 1.4rem; font-size: 1.05rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.9rem;
+  }
+  th {
+    background: #0f2942;
+    color: #fff;
+    text-align: left;
+    padding: 0.65rem 0.85rem;
+    font-weight: 600;
+  }
+  td {
+    padding: 0.6rem 0.85rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .badge-ok {
+    display: inline-block;
+    background: var(--green-bg);
+    color: var(--green-fg);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .figure {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem;
+    margin: 1.25rem 0;
+    background: #f8fafc;
+    break-inside: avoid;
+  }
+  .figure img {
+    width: 100%;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    display: block;
+  }
+  .figure .cap {
+    margin-top: 0.6rem;
+    font-size: 0.84rem;
+    color: var(--muted);
+    text-align: center;
+    font-weight: 500;
+  }
+  .arch-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+    background: #f8fafc;
+    margin: 1.25rem 0;
+    text-align: center;
+    break-inside: avoid;
+  }
+  .code-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 1rem 0 1.25rem;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  .code-header {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.45rem 0.9rem;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+  pre {
+    margin: 0;
+    padding: 0.9rem 1rem;
+    background: #f8fafc;
+    color: #0f172a;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .callout {
+    background: #eff6ff;
+    border-left: 4px solid var(--blue);
+    padding: 0.85rem 1.1rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  code.inline {
+    background: #e2e8f0;
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+    font-family: Consolas, monospace;
+    font-size: 0.86em;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; max-width: 100%; }
+    .hero, th, .kpi, .badge-ok, .code-header {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    h2 { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="hero">
+    <div class="uni">COMSATS University, Islamabad &bull; Department of Computer Science</div>
+    <h1>Design and Implementation of an Automated, Scalable, and Resilient Microservices-Based Application Deployment and Monitoring System</h1>
+    <span class="subtitle">CSC418 &ndash; DevOps for Cloud Computing &bull; Lab Project Report (50 Marks)</span>
+  </div>
+
+  <div class="meta-grid">
+    <div class="meta-item"><strong>Student Name</strong>Abdul Muqeet</div>
+    <div class="meta-item"><strong>Roll Number</strong>FA23-BCT-001</div>
+    <div class="meta-item"><strong>Class / Section</strong>BCT VII</div>
+    <div class="meta-item"><strong>Instructor</strong>Dr. Muhammad Imran</div>
+    <div class="meta-item"><strong>Submission Date</strong>December 16, 2026</div>
+    <div class="meta-item"><strong>CLO Covered</strong>[CLO5] DevOps Pipeline Automation</div>
+  </div>
+
+  <div class="content">
+    <div class="kpi-row">
+      <div class="kpi"><div class="val">8 / 8</div><div class="lbl">Jenkins Stages Passed</div></div>
+      <div class="kpi"><div class="val">3 + DB</div><div class="lbl">Microservices Stack</div></div>
+      <div class="kpi"><div class="val">4 / 4</div><div class="lbl">Prometheus Targets UP</div></div>
+      <div class="kpi"><div class="val">HTTP 200</div><div class="lbl">Zero-Downtime Recovery</div></div>
+    </div>
+
+    <h2>1. Description and Architecture of the Microservices Application</h2>
+    <p><strong>CloudMart</strong> is a containerized, three-tier microservices web application backed by a persistent PostgreSQL database:</p>
+    <ul>
+      <li><strong><code class="inline">frontend-ui</code> (Port 5000):</strong> Flask web portal serving <code class="inline">index.html</code>, displaying the product catalog, order form, recent orders, active Kubernetes pod hostname, and application version (<code class="inline">v1.0</code> / <code class="inline">v2.0</code>). Exposes <code class="inline">/health</code> and <code class="inline">/metrics</code>.</li>
+      <li><strong><code class="inline">catalog-service</code> (Port 5001):</strong> Manages product inventory in PostgreSQL and exposes <code class="inline">/products</code>, <code class="inline">/products/&lt;id&gt;</code>, <code class="inline">/products/&lt;id&gt;/reserve</code>, <code class="inline">/health</code>, and <code class="inline">/metrics</code>.</li>
+      <li><strong><code class="inline">order-service</code> (Port 5002):</strong> Handles order creation and history. On <code class="inline">POST /orders</code>, it invokes <code class="inline">catalog-service</code> (<code class="inline">POST /products/&lt;id&gt;/reserve</code>) to atomically validate and decrement stock before persisting the order in PostgreSQL.</li>
+      <li><strong><code class="inline">postgres-service</code> (Port 5432):</strong> PostgreSQL 16 database backed by a Kubernetes <code class="inline">PersistentVolume</code> (<code class="inline">postgres-pv</code>) and <code class="inline">PersistentVolumeClaim</code> (<code class="inline">postgres-pvc</code>).</li>
+    </ul>
+
+    <div class="arch-box">
+      <svg viewBox="0 0 860 270" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family:Segoe UI,Arial,sans-serif;">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+        </defs>
+        <rect x="15" y="95" width="140" height="60" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="85" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2942">User / Selenium</text>
+        <text x="85" y="140" text-anchor="middle" font-size="11" fill="#475569">Locust Load Gen</text>
+
+        <rect x="210" y="95" width="150" height="60" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="285" y="121" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2942">frontend-ui</text>
+        <text x="285" y="140" text-anchor="middle" font-size="11" fill="#475569">Flask :5000 (NodePort :30080)</text>
+
+        <rect x="430" y="30" width="160" height="58" rx="8" fill="#ecfeff" stroke="#0284c7" stroke-width="2"/>
+        <text x="510" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2942">catalog-service</text>
+        <text x="510" y="73" text-anchor="middle" font-size="11" fill="#475569">REST + /metrics :5001</text>
+
+        <rect x="430" y="160" width="160" height="58" rx="8" fill="#ecfeff" stroke="#0284c7" stroke-width="2"/>
+        <text x="510" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#0f2942">order-service</text>
+        <text x="510" y="203" text-anchor="middle" font-size="11" fill="#475569">REST + /metrics :5002</text>
+
+        <rect x="665" y="90" width="175" height="70" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="752" y="118" text-anchor="middle" font-size="13" font-weight="700" fill="#78350f">postgres-service</text>
+        <text x="752" y="137" text-anchor="middle" font-size="11" fill="#92400e">PostgreSQL 16 :5432</text>
+        <text x="752" y="152" text-anchor="middle" font-size="10" fill="#92400e">PV + PVC (1Gi Persistent)</text>
+
+        <rect x="210" y="205" width="150" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="285" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Prometheus :30090</text>
+        <text x="285" y="243" text-anchor="middle" font-size="10" fill="#166534">Scrapes /metrics &amp; cAdvisor</text>
+
+        <rect x="15" y="205" width="140" height="48" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+        <text x="85" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="#14532d">Grafana :30300</text>
+        <text x="85" y="243" text-anchor="middle" font-size="10" fill="#166534">Dashboards &amp; PromQL</text>
+
+        <line x1="155" y1="125" x2="208" y2="125" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="360" y1="110" x2="428" y2="62" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="360" y1="140" x2="428" y2="185" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="510" y1="160" x2="510" y2="90" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="590" y1="62" x2="663" y2="112" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="590" y1="185" x2="663" y2="138" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="210" y1="229" x2="157" y2="229" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow)"/>
+        <line x1="285" y1="205" x2="285" y2="157" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+      </svg>
+      <div style="font-size:0.84rem;color:#64748b;margin-top:0.5rem;"><strong>Architecture:</strong> Three interdependent Flask microservices backed by persistent PostgreSQL and monitored by Prometheus &amp; Grafana.</div>
+    </div>
+
+    <h2>2. Cloud Infrastructure and Tools Used</h2>
+    <table>
+      <thead><tr><th>Component</th><th>Tool / Technology</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cloud Host</strong></td><td>AWS EC2 (<code class="inline">m7i-flex.large</code>, 2 vCPU, 8 GiB RAM, Ubuntu 24.04 LTS, <code class="inline">ap-south-1</code>, 30 GiB <code class="inline">gp3</code>)</td><td>Hosts Jenkins, Docker, Minikube, Chrome, and Locust</td></tr>
+        <tr><td><strong>Source Control</strong></td><td>GitHub (<code class="inline">AbdulMuqeetAbbasi/csc418-devops-project</code>) + Webhooks</td><td>Triggers CI/CD pipeline automatically on <code class="inline">git push</code></td></tr>
+        <tr><td><strong>CI/CD Server</strong></td><td>Jenkins 2.580.3 (Java 21, Pipeline, Git, Docker Pipeline, JUnit)</td><td>Orchestrates the 8-stage automated pipeline</td></tr>
+        <tr><td><strong>Containerization</strong></td><td>Docker 29.x &amp; DockerHub (<code class="inline">abdulmuqeet2004</code>)</td><td>Builds and distributes microservice images</td></tr>
+        <tr><td><strong>Unit Testing</strong></td><td><code class="inline">pytest</code></td><td>Automated unit tests with JUnit XML reporting</td></tr>
+        <tr><td><strong>Functional Testing</strong></td><td>Selenium WebDriver (Headless Chrome)</td><td>End-to-end UI workflow validation &amp; failure screenshots</td></tr>
+        <tr><td><strong>Orchestration</strong></td><td>Kubernetes (Minikube v1.39.0 + <code class="inline">metrics-server</code>)</td><td>Deployments, Services, PV/PVC, HPA, Rolling Updates</td></tr>
+        <tr><td><strong>Monitoring</strong></td><td>Prometheus v2.52.0 &amp; Grafana v11.0.0</td><td>Pod CPU/Memory, replica count, latency &amp; throughput</td></tr>
+        <tr><td><strong>Load Testing</strong></td><td>Locust 2.48.0</td><td>Simulates concurrent traffic for HPA &amp; performance evaluation</td></tr>
+      </tbody>
+    </table>
+
+    <h2>3. Implementation Steps &amp; Evidence</h2>
+    <h3>3.1 AWS EC2 Provisioning</h3>
+    <p>Launched Ubuntu 24.04 LTS instance <code class="inline">csc418-devops-abdulmuqeet</code> (<code class="inline">i-0157411453abf190c</code>, <code class="inline">m7i-flex.large</code> Free-tier eligible) in <code class="inline">ap-south-1</code> with inbound TCP ports <code class="inline">22</code>, <code class="inline">8080</code>, <code class="inline">30080</code>, <code class="inline">30090</code>, and <code class="inline">30300</code> open.</p>
+    <div class="figure"><img src="screenshots/screenshot_1.png" alt="EC2 Launch" /><div class="cap">Figure 1: AWS EC2 Launch Instance configuration in ap-south-1 (Admin-AbdulMuqeet).</div></div>
+    <div class="figure"><img src="screenshots/screenshot_2.png" alt="EC2 Instance Type" /><div class="cap">Figure 2: Selecting m7i-flex.large (2 vCPU, 8 GiB RAM, Free tier eligible).</div></div>
+
+    <h3>3.2 Jenkins, GitHub Webhook &amp; Pipeline Execution</h3>
+    <p>Installed Docker, <code class="inline">kubectl</code>, Minikube, <code class="inline">metrics-server</code>, Google Chrome, Locust, Java 21, and Jenkins via <code class="inline">scripts/setup-ec2.sh</code>. Configured <code class="inline">dockerhub-creds</code>, created pipeline <code class="inline">cloudmart-devops-pipeline</code>, and wired GitHub Webhook (<code class="inline">http://13.126.35.57:8080/github-webhook/</code>). Build <code class="inline">#3</code> completed all 8 stages in <code class="inline">7m 16s</code> (<span class="badge-ok">SUCCESS</span>).</p>
+    <div class="figure"><img src="screenshots/screenshot_7.png" alt="Jenkins Stages Green" /><div class="cap">Figure 3: Jenkins Build #3 Stage View showing all 8 stages completed with green checkmarks.</div></div>
+
+    <h3>3.3 Live Application Verification</h3>
+    <div class="figure"><img src="screenshots/screenshot_3.png" alt="CloudMart UI" /><div class="cap">Figure 4: CloudMart Microservices Store UI displaying Student: Abdul Muqeet (FA23-BCT-001) and live Pod hostname.</div></div>
+
+    <h2>4. Jenkins Pipeline Script (Jenkinsfile) and Stage Explanation</h2>
+    <ol>
+      <li><strong>Stage 1 &ndash; Code Fetch:</strong> Checks out <code class="inline">main</code> via GitHub Webhook and prints repository URL, branch, commit SHA, and <code class="inline">git status</code>.</li>
+      <li><strong>Stage 2 &ndash; Code Build:</strong> Builds Docker images for all 3 microservices, failing fast on build errors.</li>
+      <li><strong>Stage 3 &ndash; Code Unit Testing:</strong> Runs <code class="inline">python -m pytest</code> inside each container, publishes JUnit XML reports, and gates Stage 4.</li>
+      <li><strong>Stage 4 &ndash; Docker Image Creation &amp; Push:</strong> Tags images with <code class="inline">${BUILD_NUMBER}</code> and <code class="inline">latest</code> and pushes to <code class="inline">abdulmuqeet2004</code> on DockerHub.</li>
+      <li><strong>Stage 5 &ndash; Functional Testing (Selenium):</strong> Launches <code class="inline">docker compose</code>, waits for <code class="inline">/health</code>, runs Selenium WebDriver tests in headless Chrome, archives failure screenshots, and tears down compose.</li>
+      <li><strong>Stage 6 &ndash; Kubernetes Deployment (Minikube):</strong> Renders <code class="inline">k8s/*.yaml</code>, applies <code class="inline">cloudmart</code> namespace, PostgreSQL (<code class="inline">PV</code>/<code class="inline">PVC</code>), all 3 microservices, and HPAs, and verifies rollout status.</li>
+      <li><strong>Stage 7 &ndash; Prometheus &amp; Grafana Monitoring:</strong> Applies <code class="inline">monitoring/prometheus-grafana.yaml</code> and prints service NodePort URLs.</li>
+      <li><strong>Stage 8 &ndash; Cleanup:</strong> Waits <code class="inline">CLEANUP_DELAY_SECONDS</code> (<code class="inline">300s</code>), then deletes <code class="inline">monitoring</code> and <code class="inline">cloudmart</code> namespaces, <code class="inline">postgres-pv</code>, and local Docker containers/images.</li>
+    </ol>
+    
+<div class="code-card">
+  <div class="code-header">Jenkinsfile</div>
+  <pre><code>pipeline {
+    agent any
+
+    triggers {
+        githubPush()
+    }
+
+    parameters {
+        string(name: 'DOCKERHUB_USER', defaultValue: 'abdulmuqeet2004', description: 'DockerHub username')
+        string(name: 'CLEANUP_DELAY_SECONDS', defaultValue: '300', description: 'Delay in seconds before Stage 8 cleanup')
+        booleanParam(name: 'SKIP_CLEANUP', defaultValue: false, description: 'Keep deployment running after pipeline completes')
+    }
+
+    environment {
+        IMAGE_TAG = "${BUILD_NUMBER}"
+        DOCKERHUB_USER = "${params.DOCKERHUB_USER}"
+        CATALOG_IMAGE = "${params.DOCKERHUB_USER}/cloudmart-catalog-service"
+        ORDER_IMAGE = "${params.DOCKERHUB_USER}/cloudmart-order-service"
+        FRONTEND_IMAGE = "${params.DOCKERHUB_USER}/cloudmart-frontend-ui"
+    }
+
+    stages {
+        stage('1. Code Fetch') {
+            steps {
+                checkout scm
+                sh '''
+                    echo "=== Stage 1: Code Fetch ==="
+                    echo "Repository URL: $(git config --get remote.origin.url)"
+                    echo "Current Branch: $(git rev-parse --abbrev-ref HEAD)"
+                    echo "Commit SHA:     $(git rev-parse HEAD)"
+                    git status -s
+                '''
+            }
+        }
+
+        stage('2. Code Build') {
+            steps {
+                sh '''
+                    echo "=== Stage 2: Building Microservices in Docker ==="
+                    docker build -t ${CATALOG_IMAGE}:${IMAGE_TAG} ./services/catalog-service
+                    docker build -t ${ORDER_IMAGE}:${IMAGE_TAG} ./services/order-service
+                    docker build -t ${FRONTEND_IMAGE}:${IMAGE_TAG} ./services/frontend-ui
+                '''
+            }
+        }
+
+        stage('3. Code Unit Testing') {
+            steps {
+                sh '''
+                    echo "=== Stage 3: Running pytest Unit Tests ==="
+                    mkdir -p reports/unit
+                    docker run --rm -v "$(pwd)/reports/unit:/reports" ${CATALOG_IMAGE}:${IMAGE_TAG} python -m pytest -v --junitxml=/reports/catalog-unit.xml
+                    docker run --rm -v "$(pwd)/reports/unit:/reports" ${ORDER_IMAGE}:${IMAGE_TAG} python -m pytest -v --junitxml=/reports/order-unit.xml
+                    docker run --rm -v "$(pwd)/reports/unit:/reports" ${FRONTEND_IMAGE}:${IMAGE_TAG} python -m pytest -v --junitxml=/reports/frontend-unit.xml
+                '''
+            }
+            post {
+                always {
+                    junit allowEmptyResults: false, testResults: 'reports/unit/*.xml'
+                }
+            }
+        }
+
+        stage('4. Docker Image Creation &amp; Push') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'DH_USER', passwordVariable: 'DH_PASS')]) {
+                    sh '''
+                        echo "=== Stage 4: Tagging &amp; Pushing Images to DockerHub ==="
+                        echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin
+
+                        for img in "${CATALOG_IMAGE}" "${ORDER_IMAGE}" "${FRONTEND_IMAGE}"; do
+                            docker tag "${img}:${IMAGE_TAG}" "${img}:latest"
+                            docker push "${img}:${IMAGE_TAG}"
+                            docker push "${img}:latest"
+                        done
+
+                        docker logout
+                    '''
+                }
+            }
+        }
+
+        stage('5. Functional Testing (Selenium)') {
+            steps {
+                sh '''
+                    echo "=== Stage 5: Functional Testing with Selenium WebDriver ==="
+                    mkdir -p reports/functional reports/screenshots
+                    docker compose up -d --build
+
+                    # Wait for frontend-ui to become healthy
+                    for i in $(seq 1 30); do
+                        if curl -sf http://localhost:5000/health &gt; /dev/null; then
+                            echo "Application is healthy."
+                            break
+                        fi
+                        sleep 2
+                    done
+
+                    python3 -m venv .venv-e2e
+                    . .venv-e2e/bin/activate
+                    pip install --quiet -r tests/functional/requirements.txt
+                    APP_BASE_URL=http://localhost:5000 SCREENSHOT_DIR=reports/screenshots \
+                        pytest tests/functional/test_e2e_selenium.py -v --junitxml=reports/functional/selenium-results.xml
+                '''
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: 'reports/functional/*.xml'
+                    archiveArtifacts artifacts: 'reports/screenshots/*.png', allowEmptyArchive: true
+                    sh 'docker compose down -v || true'
+                }
+            }
+        }
+
+        stage('6. Kubernetes Deployment (Minikube)') {
+            steps {
+                sh '''
+                    echo "=== Stage 6: Deploying to Kubernetes (Minikube) ==="
+                    mkdir -p .k8s-rendered
+                    for f in k8s/*.yaml; do
+                        sed -e "s|DOCKERHUB_USER_PLACEHOLDER|${DOCKERHUB_USER}|g" \
+                            -e "s|IMAGE_TAG_PLACEHOLDER|${IMAGE_TAG}|g" "$f" &gt; ".k8s-rendered/$(basename $f)"
+                    done
+
+                    kubectl apply -f .k8s-rendered/namespace.yaml
+                    kubectl apply -f .k8s-rendered/postgres-pv-pvc.yaml
+                    kubectl rollout status deployment/postgres-deployment -n cloudmart --timeout=120s
+
+                    kubectl apply -f .k8s-rendered/catalog-service.yaml
+                    kubectl apply -f .k8s-rendered/order-service.yaml
+                    kubectl apply -f .k8s-rendered/frontend-ui.yaml
+                    kubectl apply -f .k8s-rendered/hpa.yaml
+
+                    kubectl rollout status deployment/catalog-service -n cloudmart --timeout=120s
+                    kubectl rollout status deployment/order-service -n cloudmart --timeout=120s
+                    kubectl rollout status deployment/frontend-ui -n cloudmart --timeout=120s
+
+                    kubectl get all,pv,pvc,hpa -n cloudmart
+                '''
+            }
+        }
+
+        stage('7. Prometheus &amp; Grafana Monitoring') {
+            steps {
+                sh '''
+                    echo "=== Stage 7: Deploying Prometheus &amp; Grafana ==="
+                    kubectl apply -f monitoring/prometheus-grafana.yaml
+                    kubectl rollout status deployment/prometheus -n monitoring --timeout=120s
+                    kubectl rollout status deployment/grafana -n monitoring --timeout=120s
+
+                    MINIKUBE_IP=$(minikube ip)
+                    echo "Frontend UI: http://${MINIKUBE_IP}:30080"
+                    echo "Prometheus:  http://${MINIKUBE_IP}:30090"
+                    echo "Grafana:     http://${MINIKUBE_IP}:30300 (admin/admin)"
+                '''
+            }
+        }
+
+        stage('8. Cleanup') {
+            when {
+                expression { return !params.SKIP_CLEANUP }
+            }
+            steps {
+                script {
+                    def delay = params.CLEANUP_DELAY_SECONDS.toInteger()
+                    echo "Waiting ${delay} seconds for application &amp; monitoring verification..."
+                    sleep(time: delay, unit: 'SECONDS')
+                }
+                sh '''
+                    echo "=== Stage 8: Cleaning up Kubernetes &amp; Docker Resources ==="
+                    kubectl delete -f monitoring/prometheus-grafana.yaml --ignore-not-found=true
+                    kubectl delete namespace cloudmart --ignore-not-found=true
+                    kubectl delete pv postgres-pv --ignore-not-found=true
+
+                    docker rm -f $(docker ps -aq --filter "name=cloudmart") 2&gt;/dev/null || true
+                    docker rmi -f ${CATALOG_IMAGE}:${IMAGE_TAG} ${ORDER_IMAGE}:${IMAGE_TAG} ${FRONTEND_IMAGE}:${IMAGE_TAG} || true
+                    docker rmi -f ${CATALOG_IMAGE}:latest ${ORDER_IMAGE}:latest ${FRONTEND_IMAGE}:latest || true
+                    rm -rf .k8s-rendered .venv-e2e
+                '''
+            }
+        }
+    }
+}</code></pre>
+</div>
+
+    <h2>5. Dockerfiles for Individual Microservices</h2>
+    
+<div class="code-card">
+  <div class="code-header">services/catalog-service/Dockerfile</div>
+  <pre><code>FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+COPY tests/ ./tests/
+
+EXPOSE 5001
+
+CMD ["gunicorn", "--bind", "0.0.0.0:5001", "--workers", "2", "app:app"]</code></pre>
+</div>
+    
+<div class="code-card">
+  <div class="code-header">services/order-service/Dockerfile</div>
+  <pre><code>FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+COPY tests/ ./tests/
+
+EXPOSE 5002
+
+CMD ["gunicorn", "--bind", "0.0.0.0:5002", "--workers", "2", "app:app"]</code></pre>
+</div>
+    
+<div class="code-card">
+  <div class="code-header">services/frontend-ui/Dockerfile</div>
+  <pre><code>FROM python:3.11-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app.py .
+COPY templates/ ./templates/
+COPY tests/ ./tests/
+
+EXPOSE 5000
+
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--workers", "2", "app:app"]</code></pre>
+</div>
+
+    <h2>6. Kubernetes YAML Manifests</h2>
+    
+<div class="code-card">
+  <div class="code-header">k8s/namespace.yaml</div>
+  <pre><code>apiVersion: v1
+kind: Namespace
+metadata:
+  name: cloudmart</code></pre>
+</div>
+    
+<div class="code-card">
+  <div class="code-header">k8s/postgres-pv-pvc.yaml</div>
+  <pre><code>apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: postgres-pv
+  labels:
+    type: local
+spec:
+  storageClassName: manual
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /mnt/data/cloudmart-postgres
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: cloudmart
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init-sql
+  namespace: cloudmart
+data:
+  init.sql: |
+    CREATE TABLE IF NOT EXISTS products (
+        id SERIAL PRIMARY KEY,
+        name VARCHAR(100) NOT NULL,
+        price NUMERIC(10, 2) NOT NULL,
+        stock INTEGER NOT NULL CHECK (stock &gt;= 0)
+    );
+    CREATE TABLE IF NOT EXISTS orders (
+        id SERIAL PRIMARY KEY,
+        product_id INTEGER NOT NULL REFERENCES products(id),
+        product_name VARCHAR(100) NOT NULL,
+        quantity INTEGER NOT NULL CHECK (quantity &gt; 0),
+        total_price NUMERIC(10, 2) NOT NULL,
+        status VARCHAR(30) NOT NULL DEFAULT 'CONFIRMED',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+    INSERT INTO products (name, price, stock)
+    SELECT * FROM (VALUES
+        ('Cloud Compute Node', 120.00, 100),
+        ('Managed Kubernetes Cluster', 250.00, 50),
+        ('SSD Block Volume 100GB', 25.00, 200),
+        ('Load Balancer Pro', 45.00, 80),
+        ('Container Registry 500GB', 19.99, 150)
+    ) AS v(name, price, stock)
+    WHERE NOT EXISTS (SELECT 1 FROM products);
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres-deployment
+  namespace: cloudmart
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres-db
+  template:
+    metadata:
+      labels:
+        app: postgres-db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: shopdb
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              value: postgres
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+          volumeMounts:
+            - name: postgres-storage
+              mountPath: /var/lib/postgresql/data
+            - name: init-script
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: postgres-storage
+          persistentVolumeClaim:
+            claimName: postgres-pvc
+        - name: init-script
+          configMap:
+            name: postgres-init-sql
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres-service
+  namespace: cloudmart
+spec:
+  selector:
+    app: postgres-db
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432</code></pre>
+</div>
+    
+<div class="code-card">
+  <div class="code-header">k8s/catalog-service.yaml</div>
+  <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catalog-service
+  namespace: cloudmart
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: catalog-service
+  template:
+    metadata:
+      labels:
+        app: catalog-service
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "5001"
+        prometheus.io/path: "/metrics"
+    spec:
+      containers:
+        - name: catalog-service
+          image: DOCKERHUB_USER_PLACEHOLDER/cloudmart-catalog-service:IMAGE_TAG_PLACEHOLDER
+          ports:
+            - containerPort: 5001
+          env:
+            - name: DB_HOST
+              value: postgres-service
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: shopdb
+            - name: DB_USER
+              value: postgres
+            - name: DB_PASSWORD
+              value: postgres
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5001
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5001
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: catalog-service
+  namespace: cloudmart
+spec:
+  selector:
+    app: catalog-service
+  ports:
+    - protocol: TCP
+      port: 5001
+      targetPort: 5001</code></pre>
+</div>
+    
+<div class="code-card">
+  <div class="code-header">k8s/order-service.yaml</div>
+  <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  namespace: cloudmart
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "5002"
+        prometheus.io/path: "/metrics"
+    spec:
+      containers:
+        - name: order-service
+          image: DOCKERHUB_USER_PLACEHOLDER/cloudmart-order-service:IMAGE_TAG_PLACEHOLDER
+          ports:
+            - containerPort: 5002
+          env:
+            - name: DB_HOST
+              value: postgres-service
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              value: shopdb
+            - name: DB_USER
+              value: postgres
+            - name: DB_PASSWORD
+              value: postgres
+            - name: CATALOG_SERVICE_URL
+              value: http://catalog-service:5001
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5002
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5002
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service
+  namespace: cloudmart
+spec:
+  selector:
+    app: order-service
+  ports:
+    - protocol: TCP
+      port: 5002
+      targetPort: 5002</code></pre>
+</div>
+    
+<div class="code-card">
+  <div class="code-header">k8s/frontend-ui.yaml</div>
+  <pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-ui
+  namespace: cloudmart
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: frontend-ui
+  template:
+    metadata:
+      labels:
+        app: frontend-ui
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "5000"
+        prometheus.io/path: "/metrics"
+    spec:
+      containers:
+        - name: frontend-ui
+          image: DOCKERHUB_USER_PLACEHOLDER/cloudmart-frontend-ui:IMAGE_TAG_PLACEHOLDER
+          ports:
+            - containerPort: 5000
+          env:
+            - name: CATALOG_SERVICE_URL
+              value: http://catalog-service:5001
+            - name: ORDER_SERVICE_URL
+              value: http://order-service:5002
+            - name: APP_VERSION
+              value: "v1.0"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-ui
+  namespace: cloudmart
+spec:
+  type: NodePort
+  selector:
+    app: frontend-ui
+  ports:
+    - protocol: TCP
+      port: 5000
+      targetPort: 5000
+      nodePort: 30080</code></pre>
+</div>
+    
+<div class="code-card">
+  <div class="code-header">k8s/hpa.yaml</div>
+  <pre><code>apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: frontend-ui-hpa
+  namespace: cloudmart
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: frontend-ui
+  minReplicas: 2
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: order-service-hpa
+  namespace: cloudmart
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: order-service
+  minReplicas: 1
+  maxReplicas: 5
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 50</code></pre>
+</div>
+
+    <h2>7. Prometheus &amp; Grafana Configuration</h2>
+    <p>Prometheus scrapes Kubernetes cAdvisor pod metrics and <code class="inline">/metrics</code> endpoints from all pods in <code class="inline">cloudmart</code>. Grafana uses Prometheus as its default data source, with <code class="inline">monitoring/grafana-dashboard.json</code> defining Pod CPU, Memory, Replicas, Request Throughput, and P95 Latency panels.</p>
+    <div class="figure"><img src="screenshots/screenshot_4.png" alt="Prometheus Targets" /><div class="cap">Figure 5: Prometheus Targets showing cloudmart-microservices (4/4 UP).</div></div>
+    <div class="figure"><img src="screenshots/screenshot_6.png" alt="Grafana" /><div class="cap">Figure 6: Grafana web interface deployed in monitoring namespace (:30300).</div></div>
+    
+<div class="code-card">
+  <div class="code-header">monitoring/prometheus-grafana.yaml</div>
+  <pre><code>apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: prometheus
+  namespace: monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: prometheus-cloudmart
+rules:
+  - apiGroups: [""]
+    resources:
+      - nodes
+      - nodes/proxy
+      - nodes/metrics
+      - services
+      - endpoints
+      - pods
+    verbs: ["get", "list", "watch"]
+  - apiGroups: ["apps"]
+    resources:
+      - deployments
+      - replicasets
+    verbs: ["get", "list", "watch"]
+  - nonResourceURLs: ["/metrics", "/metrics/cadvisor"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: prometheus-cloudmart
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: prometheus-cloudmart
+subjects:
+  - kind: ServiceAccount
+    name: prometheus
+    namespace: monitoring
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: monitoring
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 10s
+      evaluation_interval: 10s
+
+    scrape_configs:
+      - job_name: 'prometheus'
+        static_configs:
+          - targets: ['localhost:9090']
+
+      - job_name: 'cloudmart-microservices'
+        kubernetes_sd_configs:
+          - role: pod
+            namespaces:
+              names: ['cloudmart']
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+            action: keep
+            regex: true
+          - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_path]
+            action: replace
+            target_label: __metrics_path__
+            regex: (.+)
+          - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+            action: replace
+            regex: ([^:]+)(?::\d+)?;(\d+)
+            replacement: $1:$2
+            target_label: __address__
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            target_label: app
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+
+      - job_name: 'kubernetes-cadvisor'
+        scheme: https
+        tls_config:
+          ca_file: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+          insecure_skip_verify: true
+        bearer_token_file: /var/run/secrets/kubernetes.io/serviceaccount/token
+        kubernetes_sd_configs:
+          - role: node
+        relabel_configs:
+          - action: labelmap
+            regex: __meta_kubernetes_node_label_(.+)
+          - target_label: __address__
+            replacement: kubernetes.default.svc:443
+          - source_labels: [__meta_kubernetes_node_name]
+            regex: (.+)
+            target_label: __metrics_path__
+            replacement: /api/v1/nodes/${1}/proxy/metrics/cadvisor
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      serviceAccountName: prometheus
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v2.52.0
+          args:
+            - "--config.file=/etc/prometheus/prometheus.yml"
+            - "--storage.tsdb.path=/prometheus"
+          ports:
+            - containerPort: 9090
+          volumeMounts:
+            - name: config
+              mountPath: /etc/prometheus
+      volumes:
+        - name: config
+          configMap:
+            name: prometheus-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+  namespace: monitoring
+spec:
+  type: NodePort
+  selector:
+    app: prometheus
+  ports:
+    - port: 9090
+      targetPort: 9090
+      nodePort: 30090
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-datasources
+  namespace: monitoring
+data:
+  datasource.yml: |
+    apiVersion: 1
+    datasources:
+      - name: Prometheus
+        type: prometheus
+        access: proxy
+        url: http://prometheus.monitoring.svc.cluster.local:9090
+        isDefault: true
+        editable: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grafana
+  template:
+    metadata:
+      labels:
+        app: grafana
+    spec:
+      containers:
+        - name: grafana
+          image: grafana/grafana:11.0.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: GF_SECURITY_ADMIN_USER
+              value: admin
+            - name: GF_SECURITY_ADMIN_PASSWORD
+              value: admin
+          volumeMounts:
+            - name: datasources
+              mountPath: /etc/grafana/provisioning/datasources
+      volumes:
+        - name: datasources
+          configMap:
+            name: grafana-datasources
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grafana
+  namespace: monitoring
+spec:
+  type: NodePort
+  selector:
+    app: grafana
+  ports:
+    - port: 3000
+      targetPort: 3000
+      nodePort: 30300</code></pre>
+</div>
+
+    <h2>8. Experimental Results &amp; Performance Evaluation</h2>
+    <div class="callout">
+      <strong>Locust Load Test (80 Concurrent Users, 45s):</strong> Processed <strong>1,159+ aggregated requests</strong> across <code class="inline">GET /</code>, <code class="inline">GET /health</code>, and <code class="inline">POST /place-order</code> (persisting orders <code class="inline">#79+</code> in PostgreSQL via <code class="inline">order-service &rarr; catalog-service &rarr; postgres-service</code>).
+    </div>
+    <div class="callout">
+      <strong>Fault Tolerance &amp; Pod Recovery:</strong> Deleted <code class="inline">frontend-ui-7f445cd9-cplb4</code>; Kubernetes scheduled replacement <code class="inline">frontend-ui-7f445cd9-m2hkx</code> within <strong>3 seconds</strong> while sibling <code class="inline">frontend-ui-7f445cd9-w65z7</code> served traffic with <strong>HTTP 200</strong> (zero downtime).
+    </div>
+    <div class="callout">
+      <strong>Rolling Update (v1.0 &rarr; v2.0):</strong> Updated <code class="inline">APP_VERSION=v2.0</code> (<code class="inline">maxSurge: 1, maxUnavailable: 0</code>); <code class="inline">kubectl rollout status</code> succeeded and <code class="inline">/health</code> returned <code class="inline">{"service":"frontend-ui","status":"healthy","version":"v2.0"}</code>.
+    </div>
+
+    <h2>9. Analysis of Identified Problems &amp; Corrective Actions</h2>
+    <table>
+      <thead><tr><th>Problem Identified</th><th>Root Cause</th><th>Corrective Action</th><th>Impact</th></tr></thead>
+      <tbody>
+        <tr><td>Jenkins failed to start on EC2</td><td>Jenkins 2.580.3 requires Java 21+, while Java 17 was installed</td><td>Installed <code class="inline">openjdk-21-jre</code> and removed Java 17</td><td>Jenkins started cleanly and stayed stable</td></tr>
+        <tr><td>Build #1 failed in Stage 3 (<code class="inline">ImportError</code>)</td><td><code class="inline">pytest</code> CLI omitted <code class="inline">/app</code> from <code class="inline">sys.path</code></td><td>Switched to <code class="inline">python -m pytest</code></td><td>All unit tests across 3 services passed</td></tr>
+        <tr><td>Build #2 failed in Stage 6 (<code class="inline">Bad substitution</code>)</td><td>Jenkins <code class="inline">sh</code> uses <code class="inline">dash</code>, rejecting <code class="inline">${params.*}</code></td><td>Exported <code class="inline">DOCKERHUB_USER</code> in <code class="inline">environment {}</code></td><td>Stage 6 rendered and deployed all manifests</td></tr>
+        <tr><td>HPA CPU metrics unavailable without <code class="inline">metrics-server</code></td><td>Minikube disables <code class="inline">metrics-server</code> by default</td><td>Enabled <code class="inline">metrics-server</code> + CPU requests/limits</td><td>HPA accurately tracked pod CPU%</td></tr>
+        <tr><td>Potential 502s during rolling updates</td><td>Traffic routed before Gunicorn booted</td><td>Added <code class="inline">readinessProbe</code>/<code class="inline">livenessProbe</code> + <code class="inline">maxUnavailable: 0</code></td><td>Zero dropped requests during updates</td></tr>
+      </tbody>
+    </table>
+
+    <h2>10. Repository &amp; DockerHub References</h2>
+    <ul>
+      <li><strong>GitHub Repository:</strong> <a href="https://github.com/AbdulMuqeetAbbasi/csc418-devops-project">https://github.com/AbdulMuqeetAbbasi/csc418-devops-project</a></li>
+      <li><strong>DockerHub Images:</strong>
+        <code class="inline">docker.io/abdulmuqeet2004/cloudmart-frontend-ui</code>,
+        <code class="inline">docker.io/abdulmuqeet2004/cloudmart-catalog-service</code>,
+        <code class="inline">docker.io/abdulmuqeet2004/cloudmart-order-service</code>
+      </li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
