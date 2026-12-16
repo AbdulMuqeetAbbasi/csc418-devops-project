@@ -1,0 +1,57 @@
+services:
+  postgres-service:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shopdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d shopdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  catalog-service:
+    build: ./services/catalog-service
+    environment:
+      DB_HOST: postgres-service
+      DB_PORT: 5432
+      DB_NAME: shopdb
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+    ports:
+      - "5001:5001"
+    depends_on:
+      postgres-service:
+        condition: service_healthy
+
+  order-service:
+    build: ./services/order-service
+    environment:
+      DB_HOST: postgres-service
+      DB_PORT: 5432
+      DB_NAME: shopdb
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      CATALOG_SERVICE_URL: http://catalog-service:5001
+    ports:
+      - "5002:5002"
+    depends_on:
+      postgres-service:
+        condition: service_healthy
+      catalog-service:
+        condition: service_started
+
+  frontend-ui:
+    build: ./services/frontend-ui
+    environment:
+      CATALOG_SERVICE_URL: http://catalog-service:5001
+      ORDER_SERVICE_URL: http://order-service:5002
+      APP_VERSION: ${APP_VERSION:-v1.0}
+    ports:
+      - "5000:5000"
+    depends_on:
+      - catalog-service
+      - order-service
